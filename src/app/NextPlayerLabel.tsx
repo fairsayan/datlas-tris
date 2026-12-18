@@ -2,7 +2,7 @@ export interface NextPlayerLabelProps {
     player: string
 }
 
-export function NextPlayerLabel({ player }: NextPlayerLabelProps) {
+export default function NextPlayerLabel({ player }: NextPlayerLabelProps) {
     return (
         <div>Next player: { player }</div>
     )
