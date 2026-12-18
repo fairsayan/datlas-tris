@@ -5,17 +5,15 @@ import Square from './Square'
 export interface BoardProps {
   currentPlayerX: boolean
   onBoardClicked: (board: string[]) => void
+  values: string[]
 }
 
-export default function Board({currentPlayerX, onBoardClicked}: BoardProps) {
-  const [values, setValues] = useState(Array(9).fill(''))
-
+export default function Board({currentPlayerX, onBoardClicked, values}: BoardProps) {
   function clickHandler(index: number) {
     if (values[index] !== '') return;
     const newValues = [...values]
     newValues[index] = currentPlayerX ? 'x' : 'o'
     onBoardClicked(newValues)
-    setValues(newValues)
   }
 
   return (
