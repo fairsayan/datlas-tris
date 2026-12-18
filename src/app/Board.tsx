@@ -4,7 +4,7 @@ import Square from './Square'
 
 export interface BoardProps {
   currentPlayerX: boolean
-  onBoardClicked: () => void
+  onBoardClicked: (board: string[]) => void
 }
 
 export default function Board({currentPlayerX, onBoardClicked}: BoardProps) {
@@ -14,8 +14,8 @@ export default function Board({currentPlayerX, onBoardClicked}: BoardProps) {
     if (values[index] !== '') return;
     const newValues = [...values]
     newValues[index] = currentPlayerX ? 'x' : 'o'
+    onBoardClicked(newValues)
     setValues(newValues)
-    onBoardClicked()
   }
 
   return (
