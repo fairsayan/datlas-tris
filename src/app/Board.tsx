@@ -2,14 +2,20 @@
 import { useState } from 'react';
 import Square from './Square'
 
-export default function Board() {
+export interface BoardProps {
+  currentPlayerX: boolean
+  onBoardClicked: () => void
+}
+
+export default function Board({currentPlayerX, onBoardClicked}: BoardProps) {
   const [values, setValues] = useState(Array(9).fill(''))
 
   function clickHandler(index: number) {
     if (values[index] !== '') return;
     const newValues = [...values]
-    newValues[index] = 'x'
+    newValues[index] = currentPlayerX ? 'x' : 'o'
     setValues(newValues)
+    onBoardClicked()
   }
 
   return (
